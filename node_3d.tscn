@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bg2pwo7u067hj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4xowi"]
+albedo_color = Color(0.72156864, 0.5372549, 0.5686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
+material = SubResource("StandardMaterial3D_4xowi")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.105185, 11.942488, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(9.999219, 0, 0, 0, 0.17008388, 0, 0, 0, 7.76816, 0, 0, 0)
+mesh = SubResource("BoxMesh_4xowi")
