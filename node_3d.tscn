@@ -1,22 +1,32 @@
-[gd_scene load_steps=4 format=3 uid="uid://bg2pwo7u067hj"]
+[gd_scene load_steps=6 format=3 uid="uid://bg2pwo7u067hj"]
 
-[ext_resource type="Script" uid="uid://nmht7durc3si" path="res://camera_3d.gd" id="1_a202f"]
+[ext_resource type="Script" uid="uid://s5ugrpk4rfw4" path="res://addons/cardboard_vr/scripts/cardboard_vr_camera.gd" id="2_noarx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4xowi"]
-albedo_color = Color(0.72156864, 0.5372549, 0.5686275, 1)
+albedo_color = Color(0.101960786, 0.2, 0.8784314, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
+[sub_resource type="BoxMesh" id="BoxMesh_a202f"]
 material = SubResource("StandardMaterial3D_4xowi")
 
-[node name="Node3D" type="Node3D"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_a202f"]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.105185, 11.942488, 0)
+[sub_resource type="CylinderMesh" id="CylinderMesh_noarx"]
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(9.999219, 0, 0, 0, 0.17008388, 0, 0, 0, 7.76816, 0, 0, 0)
-mesh = SubResource("BoxMesh_4xowi")
+transform = Transform3D(13.883369, 0, 0, 0, 0.2881443, 0, 0, 0, 10.211058, 0, 0, 0)
+mesh = SubResource("BoxMesh_a202f")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.457433, 3.3356528)
-script = ExtResource("1_a202f")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(0.12690818, 0, 0, 0, 11.441178, 0, 0, 0, 0.20674126, -0.2173045, 11.583157, -0.36307886)
+mesh = SubResource("CylinderMesh_a202f")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(0.11672976, 0, 0, 0, 8.925005, 0, 0, 0, 0.15848672, 0.28539723, 9.385088, -0.400218)
+mesh = SubResource("CylinderMesh_noarx")
+
+[node name="CardboardVRCamera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0198004, 4.193172)
+script = ExtResource("2_noarx")
+metadata/_custom_type_script = "uid://s5ugrpk4rfw4"
